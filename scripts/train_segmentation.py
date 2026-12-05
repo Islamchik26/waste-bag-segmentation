@@ -42,6 +42,7 @@ def main() -> None:
     p = base_parser(__doc__.splitlines()[0])
     p.add_argument("--run", nargs="+", default=[], help="run names")
     p.add_argument("--all-tuning", action="store_true", help="train every tuning run from the config")
+    p.add_argument("--skip-existing", action="store_true", help="skip runs whose metrics JSON already exists")
     args = p.parse_args()
     cfg, dirs = setup(args)
     names = args.run + ([t["name"] for t in cfg["tuning"]] if args.all_tuning else [])
@@ -54,6 +55,10 @@ def main() -> None:
     for name in names:
         spec, is_tuning = run_spec(name, cfg)
         run_dir = dirs.runs / (f"extra_{name}" if is_tuning else name)
+        metrics_file = dirs.metrics / (f"extra_seg_{name}.json" if is_tuning else f"{name}.json")
+        if args.skip_existing and metrics_file.exists():
+            print(f"{name}: metrics exist, skipped ({metrics_file})")
+            continue
         print(f"{name} training on {device} ...")
         seed_everything(cfg["seed"])
         t0 = time.time()
@@ -103,7 +108,7 @@ def main() -> None:
                 history=history,
                 epochs_run=len(history),
             )
-            out = write_json(res, dirs.metrics / f"extra_seg_{name}.json")
+            out = write_json(res, metrics_file)
         else:
             res = dict(
                 model=name,
@@ -118,7 +123,7 @@ def main() -> None:
                 history=history,
                 weights=str(weights),
             )
-            out = write_json(res, dirs.metrics / f"{name}.json")
+            out = write_json(res, metrics_file)
         print(f"  mask AP {test_metrics['segm_AP']:.3f} | AP50 {test_metrics['segm_AP50']:.3f} -> {out}")
         if torch.cuda.is_available():
             torch.cuda.empty_cache()

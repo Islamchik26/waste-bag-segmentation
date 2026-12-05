@@ -25,6 +25,7 @@ def main() -> None:
     p = base_parser(__doc__.splitlines()[0])
     p.add_argument("--mode", choices=["crop", "whole"], default="crop")
     p.add_argument("--arch", nargs="+", help="architectures (default: classifier.archs from the config)")
+    p.add_argument("--skip-existing", action="store_true", help="skip runs whose metrics JSON already exists")
     args = p.parse_args()
     cfg, dirs = setup(args)
     splits = load_splits(args, cfg, dirs)
@@ -39,6 +40,10 @@ def main() -> None:
 
     for arch in args.arch or ccfg["archs"]:
         name = f"crop_{arch}" if args.mode == "crop" else arch
+        metrics_file = dirs.metrics / (f"extra_crop_{arch}.json" if args.mode == "crop" else f"{arch}.json")
+        if args.skip_existing and metrics_file.exists():
+            print(f"{name}: metrics exist, skipped ({metrics_file})")
+            continue
         print(f"{name} training ...")
         seed_everything(cfg["seed"])
         t0 = time.time()
@@ -61,7 +66,7 @@ def main() -> None:
                 bag_level=cls_metrics(y_true, y_pred, classes),
                 image_level=image_level_from_crops(splits["test"], items["test"], y_pred, classes),
             )
-            out = write_json(res, dirs.metrics / f"extra_crop_{arch}.json")
+            out = write_json(res, metrics_file)
             print(
                 f"  bag accuracy {res['bag_level']['accuracy']:.3f} | image accuracy "
                 f"{res['image_level']['accuracy']:.3f} -> {out}"
@@ -80,7 +85,7 @@ def main() -> None:
                 history=history,
                 weights=str(weights),
             )
-            out = write_json(res, dirs.metrics / f"{arch}.json")
+            out = write_json(res, metrics_file)
             print(f"  image accuracy {res['splits']['test']['accuracy']:.3f} -> {out}")
         del model
         if torch.cuda.is_available():
