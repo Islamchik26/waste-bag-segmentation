@@ -16,6 +16,11 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
+filterwarnings = [  # scikit-learn warns about the deliberately tiny label sets in the tests
+    "ignore::UserWarning:sklearn",
+    "ignore::RuntimeWarning:sklearn",
+    "ignore::sklearn.exceptions.UndefinedMetricWarning",
+]
 
 [tool.ruff]
 line-length = 110

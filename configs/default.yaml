@@ -1,6 +1,7 @@
 # Default settings. Values match the course notebook run that produced results/tables/.
 seed: 42
 classes: [food_waste, general_waste, recyclable_waste]
+num_workers: 2                     # DataLoader workers (use 0 on Windows if loading hangs)
 
 paths:
   coco_zip: data/coco_export.zip   # Roboflow export, format "COCO Segmentation"
