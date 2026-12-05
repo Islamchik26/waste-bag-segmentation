@@ -1,0 +1,123 @@
+{
+ "model": "resnet50",
+ "kind": "cls",
+ "train_time_s": 109.7,
+ "n_train": 285,
+ "n_val": 58,
+ "n_test": 57,
+ "splits": {
+  "test": {
+   "n": 57,
+   "accuracy": 0.7719298245614035,
+   "balanced_acc": 0.6403065134099616,
+   "macro_f1": 0.657561415370746,
+   "kappa": 0.577054794520548,
+   "f1_food_waste": 0.4,
+   "precision_food_waste": 0.5,
+   "recall_food_waste": 0.3333333333333333,
+   "f1_general_waste": 0.7450980392156863,
+   "precision_general_waste": 0.7307692307692307,
+   "recall_general_waste": 0.76,
+   "f1_recyclable_waste": 0.8275862068965517,
+   "precision_recyclable_waste": 0.8275862068965517,
+   "recall_recyclable_waste": 0.8275862068965517,
+   "confusion": [
+    [
+     1,
+     2,
+     0
+    ],
+    [
+     1,
+     19,
+     5
+    ],
+    [
+     0,
+     5,
+     24
+    ]
+   ]
+  }
+ },
+ "params_M": 23.514179,
+ "infer_ms": 1.4926843475877192,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 1.006774176569546,
+   "val_metric": 0.37354182179200796
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.7853994124075946,
+   "val_metric": 0.4468864468864469
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.6246508955955505,
+   "val_metric": 0.5529205094422486
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.5418175862115973,
+   "val_metric": 0.7139077853363567
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.49072641484877644,
+   "val_metric": 0.7380952380952381
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.4135344747234793,
+   "val_metric": 0.8189542483660132
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.38696233840549693,
+   "val_metric": 0.8072774528914879
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.3544027542366701,
+   "val_metric": 0.8308196721311476
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.34941692737972035,
+   "val_metric": 0.8189542483660132
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.34116259918493386,
+   "val_metric": 0.8550819672131148
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.33190760892980237,
+   "val_metric": 0.8192582953806116
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.3456147260525647,
+   "val_metric": 0.8312038244241634
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.33791929308105917,
+   "val_metric": 0.8431372549019608
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.3337508597794701,
+   "val_metric": 0.8308196721311476
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.340792633154813,
+   "val_metric": 0.8410774410774411
+  }
+ ],
+ "weights": "runs/resnet50/best.pt"
+}

@@ -1,0 +1,123 @@
+{
+ "model": "convnext_tiny",
+ "kind": "cls",
+ "train_time_s": 121.9,
+ "n_train": 285,
+ "n_val": 58,
+ "n_test": 57,
+ "splits": {
+  "test": {
+   "n": 57,
+   "accuracy": 0.7719298245614035,
+   "balanced_acc": 0.8432183908045977,
+   "macro_f1": 0.839451114922813,
+   "kappa": 0.5869565217391305,
+   "f1_food_waste": 1.0,
+   "precision_food_waste": 1.0,
+   "recall_food_waste": 1.0,
+   "f1_general_waste": 0.7636363636363637,
+   "precision_general_waste": 0.7,
+   "recall_general_waste": 0.84,
+   "f1_recyclable_waste": 0.7547169811320755,
+   "precision_recyclable_waste": 0.8333333333333334,
+   "recall_recyclable_waste": 0.6896551724137931,
+   "confusion": [
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     21,
+     4
+    ],
+    [
+     0,
+     9,
+     20
+    ]
+   ]
+  }
+ },
+ "params_M": 27.822435,
+ "infer_ms": 2.082590471234238,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.918553443516002,
+   "val_metric": 0.47005291005291006
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.6245683536810034,
+   "val_metric": 0.7262365591397849
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.47636963164105134,
+   "val_metric": 0.6902179691653375
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.38261957904871774,
+   "val_metric": 0.8072774528914879
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.36565761005177216,
+   "val_metric": 0.7025641025641026
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.3501216664033778,
+   "val_metric": 0.6897203325774753
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.32149195671081543,
+   "val_metric": 0.6897203325774753
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.3128134275183958,
+   "val_metric": 0.6897203325774753
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.31672347819103913,
+   "val_metric": 0.7013888888888888
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.30817706619991975,
+   "val_metric": 0.7013888888888888
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.30619297658695893,
+   "val_metric": 0.7013888888888888
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.3081163325730492,
+   "val_metric": 0.7013888888888888
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.3059312315548168,
+   "val_metric": 0.7013888888888888
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.3061594314434949,
+   "val_metric": 0.7013888888888888
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.30692239018047557,
+   "val_metric": 0.7013888888888888
+  }
+ ],
+ "weights": "runs/convnext_tiny/best.pt"
+}

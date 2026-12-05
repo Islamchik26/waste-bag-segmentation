@@ -1,0 +1,8 @@
+model,img_accuracy,img_macro_f1,img_kappa
+default resnet50 (whole photo),0.772,0.658,0.577
+default efficientnet_b0 (whole photo),0.719,0.652,0.473
+default convnext_tiny (whole photo),0.772,0.839,0.587
+yolo11s-seg alone,0.86,0.896,0.738
+yolo11s-seg + crop_resnet50,0.877,0.871,0.777
+yolo11s-seg + crop_efficientnet_b0,0.877,0.871,0.776
+yolo11s-seg + crop_convnext_tiny,0.912,0.937,0.838

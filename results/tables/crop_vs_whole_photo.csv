@@ -1,0 +1,4 @@
+model,default_img_accuracy,crop_img_accuracy,default_img_macro_f1,crop_img_macro_f1
+resnet50,0.772,0.895,0.658,0.925
+efficientnet_b0,0.719,0.93,0.652,0.95
+convnext_tiny,0.772,0.93,0.839,0.95

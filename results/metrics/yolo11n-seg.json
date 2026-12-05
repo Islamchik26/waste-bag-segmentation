@@ -1,0 +1,296 @@
+{
+ "model": "yolo11n-seg",
+ "kind": "yolo",
+ "train_time_s": 581.9,
+ "n_train": 285,
+ "n_val": 58,
+ "n_test": 57,
+ "splits": {
+  "test": {
+   "bbox_AP": 0.6179005992547129,
+   "bbox_AP50": 0.7608257304842634,
+   "segm_AP": 0.6267414208673083,
+   "segm_AP50": 0.7665132622123189,
+   "segm_AP75": 0.7024190363879591,
+   "segm_AR100": 0.7172391564821472,
+   "segm_AP50_food_waste": 0.7991909720159142,
+   "segm_AP50_general_waste": 0.8431789347809698,
+   "segm_AP50_recyclable_waste": 0.6571698798400726,
+   "cls_accuracy": 0.6491228070175439,
+   "cls_macro_f1": 0.6158380140073504,
+   "confusion": [
+    [
+     3,
+     0,
+     0
+    ],
+    [
+     0,
+     21,
+     4
+    ],
+    [
+     5,
+     11,
+     13
+    ]
+   ],
+   "n": 57
+  }
+ },
+ "params_M": 2.858137,
+ "infer_ms": 8.915371701748468,
+ "history": [
+  {
+   "epoch": 1,
+   "val_metric": 0.34544,
+   "train_loss": 6.712820000000001
+  },
+  {
+   "epoch": 2,
+   "val_metric": 0.4036,
+   "train_loss": 5.2917000000000005
+  },
+  {
+   "epoch": 3,
+   "val_metric": 0.40078,
+   "train_loss": 5.1984200000000005
+  },
+  {
+   "epoch": 4,
+   "val_metric": 0.5324,
+   "train_loss": 5.20089
+  },
+  {
+   "epoch": 5,
+   "val_metric": 0.48309,
+   "train_loss": 5.11833
+  },
+  {
+   "epoch": 6,
+   "val_metric": 0.45578,
+   "train_loss": 4.93541
+  },
+  {
+   "epoch": 7,
+   "val_metric": 0.60958,
+   "train_loss": 4.821809999999999
+  },
+  {
+   "epoch": 8,
+   "val_metric": 0.59508,
+   "train_loss": 4.67783
+  },
+  {
+   "epoch": 9,
+   "val_metric": 0.59788,
+   "train_loss": 4.53337
+  },
+  {
+   "epoch": 10,
+   "val_metric": 0.61335,
+   "train_loss": 4.62587
+  },
+  {
+   "epoch": 11,
+   "val_metric": 0.5924,
+   "train_loss": 4.5186399999999995
+  },
+  {
+   "epoch": 12,
+   "val_metric": 0.71027,
+   "train_loss": 4.22261
+  },
+  {
+   "epoch": 13,
+   "val_metric": 0.73692,
+   "train_loss": 4.13738
+  },
+  {
+   "epoch": 14,
+   "val_metric": 0.63584,
+   "train_loss": 4.12462
+  },
+  {
+   "epoch": 15,
+   "val_metric": 0.68586,
+   "train_loss": 4.1760399999999995
+  },
+  {
+   "epoch": 16,
+   "val_metric": 0.64819,
+   "train_loss": 4.23405
+  },
+  {
+   "epoch": 17,
+   "val_metric": 0.74895,
+   "train_loss": 4.1252699999999995
+  },
+  {
+   "epoch": 18,
+   "val_metric": 0.7329,
+   "train_loss": 4.05407
+  },
+  {
+   "epoch": 19,
+   "val_metric": 0.73424,
+   "train_loss": 3.83628
+  },
+  {
+   "epoch": 20,
+   "val_metric": 0.72205,
+   "train_loss": 3.83107
+  },
+  {
+   "epoch": 21,
+   "val_metric": 0.74125,
+   "train_loss": 3.7799300000000002
+  },
+  {
+   "epoch": 22,
+   "val_metric": 0.77357,
+   "train_loss": 3.64354
+  },
+  {
+   "epoch": 23,
+   "val_metric": 0.68982,
+   "train_loss": 3.5169300000000003
+  },
+  {
+   "epoch": 24,
+   "val_metric": 0.73986,
+   "train_loss": 3.7130199999999998
+  },
+  {
+   "epoch": 25,
+   "val_metric": 0.73689,
+   "train_loss": 3.6148100000000003
+  },
+  {
+   "epoch": 26,
+   "val_metric": 0.75736,
+   "train_loss": 3.6976099999999996
+  },
+  {
+   "epoch": 27,
+   "val_metric": 0.69722,
+   "train_loss": 3.54184
+  },
+  {
+   "epoch": 28,
+   "val_metric": 0.72811,
+   "train_loss": 3.4235900000000004
+  },
+  {
+   "epoch": 29,
+   "val_metric": 0.72943,
+   "train_loss": 3.3639200000000002
+  },
+  {
+   "epoch": 30,
+   "val_metric": 0.76505,
+   "train_loss": 3.40766
+  },
+  {
+   "epoch": 31,
+   "val_metric": 0.77013,
+   "train_loss": 3.42968
+  },
+  {
+   "epoch": 32,
+   "val_metric": 0.76964,
+   "train_loss": 3.33727
+  },
+  {
+   "epoch": 33,
+   "val_metric": 0.75014,
+   "train_loss": 3.29361
+  },
+  {
+   "epoch": 34,
+   "val_metric": 0.78793,
+   "train_loss": 3.11071
+  },
+  {
+   "epoch": 35,
+   "val_metric": 0.7627,
+   "train_loss": 3.19351
+  },
+  {
+   "epoch": 36,
+   "val_metric": 0.72748,
+   "train_loss": 3.2306600000000003
+  },
+  {
+   "epoch": 37,
+   "val_metric": 0.75616,
+   "train_loss": 3.25475
+  },
+  {
+   "epoch": 38,
+   "val_metric": 0.77694,
+   "train_loss": 3.16067
+  },
+  {
+   "epoch": 39,
+   "val_metric": 0.76534,
+   "train_loss": 3.1150399999999996
+  },
+  {
+   "epoch": 40,
+   "val_metric": 0.76339,
+   "train_loss": 3.15293
+  },
+  {
+   "epoch": 41,
+   "val_metric": 0.73449,
+   "train_loss": 2.99596
+  },
+  {
+   "epoch": 42,
+   "val_metric": 0.74364,
+   "train_loss": 2.9026300000000003
+  },
+  {
+   "epoch": 43,
+   "val_metric": 0.80137,
+   "train_loss": 2.7356000000000003
+  },
+  {
+   "epoch": 44,
+   "val_metric": 0.79696,
+   "train_loss": 2.69516
+  },
+  {
+   "epoch": 45,
+   "val_metric": 0.79682,
+   "train_loss": 2.63145
+  },
+  {
+   "epoch": 46,
+   "val_metric": 0.79517,
+   "train_loss": 2.617
+  },
+  {
+   "epoch": 47,
+   "val_metric": 0.79006,
+   "train_loss": 2.54487
+  },
+  {
+   "epoch": 48,
+   "val_metric": 0.78815,
+   "train_loss": 2.44624
+  },
+  {
+   "epoch": 49,
+   "val_metric": 0.78346,
+   "train_loss": 2.4664900000000003
+  },
+  {
+   "epoch": 50,
+   "val_metric": 0.78617,
+   "train_loss": 2.49158
+  }
+ ],
+ "weights": "runs/yolo11n-seg/train/weights/best.pt"
+}

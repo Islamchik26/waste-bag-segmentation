@@ -1,0 +1,4 @@
+model,accuracy,balanced_acc,macro_f1,kappa,params_M,infer_ms,train_time_s
+resnet50,0.772,0.64,0.658,0.577,23.514,1.493,109.7
+efficientnet_b0,0.719,0.606,0.652,0.473,4.011,1.124,116.8
+convnext_tiny,0.772,0.843,0.839,0.587,27.822,2.083,121.9

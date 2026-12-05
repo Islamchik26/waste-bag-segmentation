@@ -1,0 +1,7 @@
+model,food_waste,general_waste,recyclable_waste,metric
+resnet50,0.4,0.745,0.828,F1
+efficientnet_b0,0.5,0.731,0.724,F1
+convnext_tiny,1.0,0.764,0.755,F1
+yolo11n-seg,0.799,0.843,0.657,mask AP50
+yolo11s-seg,0.801,0.788,0.752,mask AP50
+maskrcnn_r50fpn,0.84,0.794,0.756,mask AP50

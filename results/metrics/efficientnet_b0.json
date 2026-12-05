@@ -1,0 +1,123 @@
+{
+ "model": "efficientnet_b0",
+ "kind": "cls",
+ "train_time_s": 116.8,
+ "n_train": 285,
+ "n_val": 58,
+ "n_test": 57,
+ "splits": {
+  "test": {
+   "n": 57,
+   "accuracy": 0.7192982456140351,
+   "balanced_acc": 0.605823754789272,
+   "macro_f1": 0.6516357206012379,
+   "kappa": 0.4728323699421966,
+   "f1_food_waste": 0.5,
+   "precision_food_waste": 1.0,
+   "recall_food_waste": 0.3333333333333333,
+   "f1_general_waste": 0.7307692307692307,
+   "precision_general_waste": 0.7037037037037037,
+   "recall_general_waste": 0.76,
+   "f1_recyclable_waste": 0.7241379310344828,
+   "precision_recyclable_waste": 0.7241379310344828,
+   "recall_recyclable_waste": 0.7241379310344828,
+   "confusion": [
+    [
+     1,
+     0,
+     2
+    ],
+    [
+     0,
+     19,
+     6
+    ],
+    [
+     0,
+     8,
+     21
+    ]
+   ]
+  }
+ },
+ "params_M": 4.011391,
+ "infer_ms": 1.1244405779922217,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 1.0389986388823564,
+   "val_metric": 0.5955555555555555
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.8467773549696979,
+   "val_metric": 0.7133150934792521
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.7296653635361615,
+   "val_metric": 0.7752933057280883
+  },
+  {
+   "epoch": 4,
+   "train_loss": 0.6199792868950788,
+   "val_metric": 0.7928191489361702
+  },
+  {
+   "epoch": 5,
+   "train_loss": 0.5490706668180578,
+   "val_metric": 0.7812169312169313
+  },
+  {
+   "epoch": 6,
+   "train_loss": 0.5064398663885453,
+   "val_metric": 0.768218085106383
+  },
+  {
+   "epoch": 7,
+   "train_loss": 0.5025461526478038,
+   "val_metric": 0.7928191489361702
+  },
+  {
+   "epoch": 8,
+   "train_loss": 0.42496956621899323,
+   "val_metric": 0.768218085106383
+  },
+  {
+   "epoch": 9,
+   "train_loss": 0.41923417939859275,
+   "val_metric": 0.7549609810479376
+  },
+  {
+   "epoch": 10,
+   "train_loss": 0.4082115187364466,
+   "val_metric": 0.7549609810479376
+  },
+  {
+   "epoch": 11,
+   "train_loss": 0.367556549170438,
+   "val_metric": 0.768218085106383
+  },
+  {
+   "epoch": 12,
+   "train_loss": 0.3932073624695049,
+   "val_metric": 0.7663299663299664
+  },
+  {
+   "epoch": 13,
+   "train_loss": 0.40399862738216624,
+   "val_metric": 0.7549609810479376
+  },
+  {
+   "epoch": 14,
+   "train_loss": 0.38892601693377776,
+   "val_metric": 0.7549609810479376
+  },
+  {
+   "epoch": 15,
+   "train_loss": 0.382113483022241,
+   "val_metric": 0.7549609810479376
+  }
+ ],
+ "weights": "runs/efficientnet_b0/best.pt"
+}

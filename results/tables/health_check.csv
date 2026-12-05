@@ -1,0 +1,14 @@
+check,value,rule,status
+Image count (≥ 98 % of the expected 400),1.0,>= 0.98,PASS
+File names follow studentID_NNN,0.993,>= 0.98,PASS
+4 students × 100 images each,0.993,>= 0.98,PASS
+Class names exactly as specified,1.0,>= 1.0,PASS
+Exactly one annotation per image,0.198,>= 0.95,CHECK
+Valid polygons,0.992,>= 0.98,PASS
+Polygons follow the contour (not box-like),0.001,<= 0.1,PASS
+Annotation matches image geometry (EXIF/size),1.0,>= 0.98,PASS
+Class balance (1.0 = perfectly balanced),0.819,>= 0.9,CHECK
+Few near-duplicate images,0.003,<= 0.1,PASS
+Few blurry images,0.0,<= 0.05,PASS
+Bag fills 25-90 % of the frame,0.135,>= 0.8,CHECK
+"Suspect labels (heuristic, see section 6)",0.18,<= 0.05,CHECK

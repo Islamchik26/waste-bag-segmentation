@@ -1,0 +1,4 @@
+model,train_crops,test_bags,bag_accuracy,bag_macro_f1,bag_kappa,img_accuracy,img_macro_f1,img_kappa,bag_f1_food_waste,bag_f1_general_waste,bag_f1_recyclable_waste
+crop_resnet50,1057,233,0.914,0.923,0.865,0.895,0.925,0.806,1.0,0.861,0.908
+crop_efficientnet_b0,1057,233,0.914,0.921,0.865,0.93,0.95,0.87,0.99,0.861,0.912
+crop_convnext_tiny,1057,233,0.923,0.929,0.879,0.93,0.95,0.871,0.99,0.877,0.921

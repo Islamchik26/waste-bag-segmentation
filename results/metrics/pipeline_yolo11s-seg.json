@@ -1,0 +1,56 @@
+{
+ "note": "Re-evaluation on CPU of the Colab-trained weights (scripts/evaluate_pipeline.py). The notebook saved only a CSV for this experiment; all values match it except one: mask AP of the EfficientNet-B0 row 0.607 here vs 0.608 on the Colab GPU.",
+ "detector": "yolo11s-seg",
+ "settings": {
+  "detector": "yolo11s-seg",
+  "det_conf": 0.25,
+  "det_nms_iou": 0.6,
+  "match_iou": 0.5
+ },
+ "rows": {
+  "yolo11s-seg alone": {
+   "img_accuracy": 0.8596491228070176,
+   "img_macro_f1": 0.8961038961038961,
+   "img_kappa": 0.7382319173363949,
+   "bags_found": 0.8589743589743589,
+   "class_correct_of_found": 0.8855721393034826,
+   "segm_AP": 0.5923799551669096,
+   "segm_AP50": 0.7104084812870304,
+   "segm_AP75": 0.6718540524456167,
+   "segm_AR100": 0.6505176931064782
+  },
+  "yolo11s-seg + crop_resnet50": {
+   "img_accuracy": 0.8771929824561403,
+   "img_macro_f1": 0.8711662631154157,
+   "img_kappa": 0.77734375,
+   "bags_found": 0.8589743589743589,
+   "class_correct_of_found": 0.9104477611940298,
+   "segm_AP": 0.6235166424639573,
+   "segm_AP50": 0.7535519101050203,
+   "segm_AP75": 0.7092937699507745,
+   "segm_AR100": 0.6827816918284209
+  },
+  "yolo11s-seg + crop_efficientnet_b0": {
+   "img_accuracy": 0.8771929824561403,
+   "img_macro_f1": 0.8706513253911686,
+   "img_kappa": 0.7763452914798206,
+   "bags_found": 0.8589743589743589,
+   "class_correct_of_found": 0.900497512437811,
+   "segm_AP": 0.6073371473148383,
+   "segm_AP50": 0.7415391633955319,
+   "segm_AP75": 0.6897894143364851,
+   "segm_AR100": 0.6696269670101446
+  },
+  "yolo11s-seg + crop_convnext_tiny": {
+   "img_accuracy": 0.9122807017543859,
+   "img_macro_f1": 0.9372166027206138,
+   "img_kappa": 0.8382519863791147,
+   "bags_found": 0.8589743589743589,
+   "class_correct_of_found": 0.9203980099502488,
+   "segm_AP": 0.6253307976600938,
+   "segm_AP50": 0.7550798132430597,
+   "segm_AP75": 0.7065748577174691,
+   "segm_AR100": 0.6824286284847034
+  }
+ }
+}
