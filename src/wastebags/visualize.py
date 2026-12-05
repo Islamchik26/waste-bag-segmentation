@@ -1,4 +1,4 @@
-"""Figures: mask overlays, crop figures for slides, learning curves.
+"""Figures: mask overlays, crop figures for slides, result charts, learning curves.
 
 Functions return matplotlib figures; `save_figure` writes them as PNG.
 """
@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import math
 import random
+from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
@@ -21,6 +22,10 @@ from PIL import Image
 
 CLASS_RGB = [(214, 120, 30), (90, 90, 90), (40, 150, 70)]  # food, general, recyclable
 CLASS_HEX = ["#{:02x}{:02x}{:02x}".format(*c) for c in CLASS_RGB]
+
+# Result charts: categorical slots 1-3 (validated for colour-vision deficiency), text and grid inks.
+SERIES = ["#257de0", "#f47230", "#00b894"]
+TEXT, TEXT_2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
 def save_figure(fig: Figure, path: str | Path, dpi: int = 300) -> Path:
@@ -206,5 +211,121 @@ def plot_learning_curves(histories: dict[str, Sequence[dict[str, float]]], ylabe
     ax.set_ylim(0, 1)
     ax.legend(fontsize=8)
     ax.set_title(title)
+    fig.tight_layout()
+    return fig
+
+
+def _style_axes(ax: plt.Axes) -> None:
+    """Recessive axes: hairline solid y-grid behind the marks, no top/right spines, text inks."""
+    ax.set_axisbelow(True)
+    ax.yaxis.grid(True, color=GRID, linewidth=0.8)
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+    for side in ("left", "bottom"):
+        ax.spines[side].set_color(GRID)
+    ax.tick_params(colors=TEXT_2, length=0)
+    ax.title.set_color(TEXT)
+
+
+def plot_bags_per_photo(recs: Sequence[dict[str, Any]], class_names: Sequence[str]) -> Figure:
+    """How many bags each photo holds, and bag labels vs photo labels (class of the largest bag)."""
+    n_bags = [len(r["anns"]) for r in recs]
+    single = sum(n == 1 for n in n_bags) / len(recs)
+    mixed = sum(len({a["cat"] for a in r["anns"]}) > 1 for r in recs) / len(recs)
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4), gridspec_kw=dict(width_ratios=[1.3, 1]))
+
+    cnt = Counter(n_bags)
+    ks = list(range(1, max(cnt) + 1))
+    ax[0].bar(ks, [cnt.get(k, 0) for k in ks], width=0.7, color=SERIES[0], edgecolor="white", linewidth=1)
+    ax[0].set_xticks(ks)
+    ax[0].set_xlabel("bags in the photo", color=TEXT_2)
+    ax[0].set_ylabel("photos", color=TEXT_2)
+    ax[0].set_title(
+        f"{len(recs)} photos: {single:.1%} show one bag, {mixed:.1%} show more than one class",
+        loc="left",
+        fontsize=11,
+    )
+
+    per_bag = Counter(a["cat"] for r in recs for a in r["anns"])
+    per_photo = Counter(r["label"] for r in recs if r["label"] >= 0)
+    x = np.arange(len(class_names))
+    w = 0.36
+    for k, (counts, label) in enumerate([(per_bag, "bags"), (per_photo, "photo labels (largest bag)")]):
+        b = ax[1].bar(
+            x + (k - 0.5) * (w + 0.02),
+            [counts[i] for i in x],
+            w,
+            color=SERIES[k],
+            label=label,
+            edgecolor="white",
+            linewidth=1,
+        )
+        ax[1].bar_label(b, padding=2, color=TEXT_2, fontsize=8)
+    ax[1].set_xticks(x, [c.replace("_", " ") for c in class_names])
+    ax[1].set_title("One label per photo hides most bags", loc="left", fontsize=11)
+    ax[1].legend(frameon=False, fontsize=9, labelcolor=TEXT)
+    for a in ax:
+        _style_axes(a)
+    fig.tight_layout()
+    return fig
+
+
+def plot_accuracy_comparison(
+    names: Sequence[str],
+    whole: Sequence[float],
+    two_stage: Sequence[float],
+    crop_upper: Sequence[float],
+    detector_alone: float | None = None,
+    n_photos: int = 57,
+) -> Figure:
+    """Image-level accuracy per classifier: whole photo vs two-stage pipeline vs crops on annotated boxes.
+
+    For the per-bag methods the photo's prediction is the class of its largest bag (the rule that defines
+    the photo labels).
+    """
+    from matplotlib.lines import Line2D
+
+    series = [
+        (whole, "whole photo, one label (course baseline)"),
+        (two_stage, "YOLO11s-seg finds the bags + crop classifier (no annotations)"),
+        (crop_upper, "crop classifier on annotated boxes (upper bound)"),
+    ]
+    fig, ax = plt.subplots(figsize=(10, 5))
+    x = np.arange(len(names))
+    w = 0.22
+    handles = []
+    for k, (vals, label) in enumerate(series):
+        b = ax.bar(
+            x + (k - 1) * (w + 0.02),
+            vals,
+            w,
+            color=SERIES[k],
+            label=label,
+            edgecolor="white",
+            linewidth=1,
+            hatch="//" if k == 2 else None,
+        )
+        ax.bar_label(b, labels=[f"{v:.2f}" for v in vals], padding=2, color=TEXT, fontsize=9)
+        handles.append(b)
+    if detector_alone is not None:
+        ax.axhline(detector_alone, color=TEXT_2, linewidth=1, zorder=0)
+        handles.append(
+            Line2D([], [], color=TEXT_2, linewidth=1, label=f"YOLO11s-seg alone ({detector_alone:.2f})")
+        )
+    ax.set_xticks(x, names)
+    ax.set_ylim(0, 1.05)
+    ax.set_yticks(np.arange(0, 1.01, 0.2))
+    ax.set_ylabel("image-level accuracy", color=TEXT_2)
+    ax.set_title(f"Image-level accuracy on the same {n_photos} test photos", loc="left", fontsize=12)
+    ax.legend(
+        handles=handles,
+        frameon=False,
+        fontsize=9,
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.08),
+        ncol=2,
+        labelcolor=TEXT,
+    )
+    _style_axes(ax)
     fig.tight_layout()
     return fig

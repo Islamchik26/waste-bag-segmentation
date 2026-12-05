@@ -170,6 +170,6 @@ def write_all(metrics_dir: str | Path, out_dir: str | Path, cfg: dict[str, Any])
     for name, df in tables.items():
         if len(df):
             path = out_dir / f"{name}.csv"
-            df.round(3).to_csv(path)
+            df.round(3).to_csv(path, lineterminator="\n")
             written.append(path)
     return written
