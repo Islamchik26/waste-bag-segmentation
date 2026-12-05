@@ -1,0 +1,65 @@
+# Default settings. Values match the course notebook run that produced results/tables/.
+seed: 42
+classes: [food_waste, general_waste, recyclable_waste]
+
+paths:
+  coco_zip: data/coco_export.zip   # Roboflow export, format "COCO Segmentation"
+  data_dir: data/dataset           # the zip is extracted here
+  work_dir: outputs                # standardized images, caches, runs, metrics (git-ignored)
+
+data:
+  max_side: 1024                   # images are auto-oriented and downscaled to this long side (px)
+  expected_images: 400
+  students: 4
+  images_per_student: 100
+
+split:                             # StratifiedGroupKFold, near-duplicates kept in one group
+  test_folds: 7                    # 1/7 of the images -> test
+  val_folds: 6                     # 1/6 of the rest   -> validation (best-epoch choice only)
+
+audit:                             # dataset health check
+  near_dup_hamming: 4              # perceptual-hash distance (of 64 bits) counted as near-duplicate
+  blur_threshold: 40.0             # variance of Laplacian at 512 px long side
+  frame_min: 0.25                  # accepted share of the image covered by the bag box
+  frame_max: 0.90
+
+yolo:                              # YOLO11n-seg / YOLO11s-seg, COCO-pretrained
+  imgsz: 640
+  epochs: 50
+  batch: 16
+  patience: 20
+  eval_conf: 0.001                 # low threshold for COCO mask AP
+  eval_iou: 0.6
+  max_det: 20
+
+maskrcnn:                          # torchvision Mask R-CNN R50-FPN, COCO-pretrained
+  epochs: 15
+  batch: 4
+  lr: 0.005
+  momentum: 0.9
+  weight_decay: 0.0005
+
+classifier:                        # whole-photo and crop classifiers, ImageNet-pretrained
+  archs: [resnet50, efficientnet_b0, convnext_tiny]
+  img_size: 224
+  epochs: 15
+  batch: 16
+  lr: 0.0001
+  weight_decay: 0.02
+  label_smoothing: 0.1
+
+crops:                             # crop-based classifier
+  pad: 0.10                        # 10 % margin around each bag's box
+  min_size: 16                     # skip bags smaller than 16 px (width or height)
+
+pipeline:                          # two-stage: detector finds bags -> crop classifier labels them
+  detector: yolo11s-seg
+  det_conf: 0.25
+  det_nms_iou: 0.6                 # merge duplicate boxes of the same bag
+  match_iou: 0.5                   # a found bag matches a real bag at box IoU >= 0.5
+
+tuning:                            # segmentation tuning runs (same split and evaluator)
+  - {name: yolo11s_100ep,  kind: yolo,     weights: yolo11s-seg.pt, epochs: 100, imgsz: 640,  batch: 16}
+  - {name: yolo11s_1024px, kind: yolo,     weights: yolo11s-seg.pt, epochs: 50,  imgsz: 1024, batch: 8}
+  - {name: yolo11m_640px,  kind: yolo,     weights: yolo11m-seg.pt, epochs: 50,  imgsz: 640,  batch: 16}
+  - {name: maskrcnn_30ep,  kind: maskrcnn, epochs: 30}
