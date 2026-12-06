@@ -47,6 +47,7 @@ generated from `metrics/`.
 | `default_models_confusion_matrices.png` | baseline image-level confusion matrices |
 | `default_models_learning_curves.png` | baseline validation curves |
 | `default_models_params_and_speed.png` | parameters and GPU inference time of the baseline models |
+| `app_demo.gif` | animated screenshots of the model explorer ([app/](../app/)) on an example test photo |
 
 The first three are made by `python scripts/make_figures.py --metrics-dir results/metrics --records <records.json>
 --out results/figures --skip-images`; the `default_models_*` and `dataset_overview` figures come from the
