@@ -117,9 +117,9 @@ All numbers: [results/](../results/README.md).
 - `requirements.txt` pins scikit-learn to 1.7.2. Version 1.8 changed how `StratifiedGroupKFold` shuffles, so
   the same seed gives a different split. The saved `split.json` keeps the split fixed in any case.
 - The metrics JSONs in `results/metrics/` come from the original Colab GPU run. The trained weights were
-  later re-scored on CPU with this package (`scripts/evaluate_saved.py`). YOLO models and the pipeline
-  match exactly. The other models differ by at most one photo or one bag (for example EfficientNet-B0 whole-photo
-  accuracy 0.702 vs 0.719), from GPU vs CPU numerics and image decoding.
+  later re-scored on CPU with this package (`scripts/evaluate_saved.py`). YOLO models match exactly, and the
+  pipeline matches except one mask AP (0.607 vs 0.608). The other models differ by at most one photo or one bag
+  (for example EfficientNet-B0 whole-photo accuracy 0.702 vs 0.719), from GPU vs CPU numerics and image decoding.
 
 ## Credits
 
