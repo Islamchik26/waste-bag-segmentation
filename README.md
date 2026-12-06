@@ -56,7 +56,7 @@ checks and trains the six models above on a fixed train / val / test split (285 
      - I removed wrong labels, including tiny dot-sized labels that nobody had noticed.
      - I redrew box-only annotations as polygons.
      - The polygon count went from 1,613 to 1,554, and the share of valid polygons from 0.972 to 0.992.
-   - Both "before" values come from the health check of the first notebook run, and both "after" values
+   - The "before" values come from the first notebook run's report, and the "after" values
      from the final run ([table](results/tables/health_check.csv)).
 2. **Crop classifier.** Every annotated bag becomes one training example: its box plus a 10% margin. I
    trained the same three architectures per bag instead of per photo. That gives 1,057 training crops
