@@ -1,52 +1,50 @@
-# Deploying the demo
+# Running the demo
 
-The demo is a Gradio app ([app/](../app/)) that runs on a free CPU Space on Hugging Face. The weights live
-in a separate Hub model repo and the app downloads each model the first time it is used.
-Replace `USER` with your Hugging Face username.
+The demo is a Gradio app ([app/](../app/)) that runs on a CPU. It is not hosted online: hosting a Gradio
+Space on Hugging Face now needs a paid account, so the app is meant to be run locally. The weights are public
+in the Hub model repo [Islamchik26/waste-bag-models](https://huggingface.co/Islamchik26/waste-bag-models),
+so you don't need to train anything first.
 
-## 1. Run it locally
+![Model explorer: segmentation, whole-photo and per-bag classification, compare](../results/figures/app_demo.gif)
+
+## 1. Run it
 
 ```bash
-pip install -r requirements.txt -e . gradio huggingface_hub
-python scripts/stage_weights.py --runs-dir outputs/runs --repo-id USER/waste-bag-models
-WEIGHTS_DIR=outputs/hub_weights python app/app.py      # http://127.0.0.1:7860
+pip install -r requirements.txt -r app/requirements.txt -e .
+python app/app.py        # open http://127.0.0.1:7860
+```
+
+Each model downloads the first time you pick it, and then stays cached in `~/.cache/huggingface`.
+
+| Model | Download |
+|---|---|
+| YOLO11n-seg / YOLO11s-seg (and the 3 YOLO tuning runs) | 6–44 MB each |
+| EfficientNet-B0 (whole photo / per bag) | 16 MB each |
+| ResNet-50 / ConvNeXt-Tiny (whole photo / per bag) | 90–107 MB each |
+| Mask R-CNN (default / 30 epochs) | 169 MB each |
+
+Typical CPU times per photo: YOLO 0.2–0.5 s, whole-photo classifier about 0.1 s, per-bag classification
+(YOLO11s-seg + crop classifier) 0.8–1.5 s, Mask R-CNN 2.4–3.6 s.
+
+## 2. Use your own weights
+
+After training (see the main README), run the app on your own runs folder instead of the Hub:
+
+```bash
+WEIGHTS_DIR=outputs/runs python app/app.py
+```
+
+`WEIGHTS_REPO=<user>/<repo>` loads the weights from another Hub repo with the same layout.
+
+## 3. How the weights repo was made
+
+```bash
+python scripts/stage_weights.py --runs-dir outputs/runs --repo-id Islamchik26/waste-bag-models
+hf auth login            # token with write access from https://huggingface.co/settings/tokens
+hf upload Islamchik26/waste-bag-models outputs/hub_weights . --repo-type model --commit-message "Add weights"
 ```
 
 `stage_weights.py` copies each run's `best.pt` to `outputs/hub_weights/<model>/best.pt` and writes the model
-card (`README.md`). YOLO checkpoints store absolute training paths (for example Google Drive folders); the
-script replaces them with relative paths and refuses to stage a file that still contains a Colab or Drive path.
-
-## 2. Upload the weights
-
-Create a token with *write* access at <https://huggingface.co/settings/tokens>, then:
-
-```bash
-hf auth login
-hf upload USER/waste-bag-models outputs/hub_weights . --repo-type model --commit-message "Add weights"
-```
-
-This uploads 13 files (about 870 MB) and the model card. The command creates the repo if it does not exist
-yet and can be re-run to resume an interrupted upload.
-
-## 3. Create the Space
-
-```bash
-hf repos create USER/waste-bag-explorer --repo-type space --space-sdk gradio --public
-hf upload USER/waste-bag-explorer app . --repo-type space \
-  --exclude "examples/*" --exclude "__pycache__/*" --commit-message "Add app"
-```
-
-The Space installs `app/requirements.txt` (CPU PyTorch and this repository's package from GitHub) and
-`app/packages.txt`. The first build takes a few minutes.
-
-If your username is not `Islamchik26`, open the Space's *Settings → Variables and secrets* and add the
-variable `WEIGHTS_REPO = USER/waste-bag-models`, then restart the Space.
-
-Example photos are excluded on purpose. To add some, put approved `.jpg` files in `app/examples/` and
-upload them with `hf upload USER/waste-bag-explorer app/examples examples --repo-type space`.
-
-## 4. Update
-
-- App code: re-run the `hf upload ... app .` command.
-- Package code (`src/wastebags`): push to GitHub, then *Settings → Factory rebuild* in the Space.
-  The Space installs the package from the `main` branch.
+card. YOLO checkpoints store absolute training paths (for example Google Drive folders). The script replaces
+them with relative paths and refuses to stage a file that still contains a Colab or Drive path.
+`hf upload` can be re-run to resume an interrupted upload.

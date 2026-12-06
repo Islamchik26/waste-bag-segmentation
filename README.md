@@ -15,7 +15,7 @@ scripts/        command-line entry points
 notebooks/      the Colab notebook (outputs stripped)
 results/        result tables (CSV) and figures
 docs/           method notes and presentation
-app/            Gradio demo (Hugging Face Spaces)
+app/            Gradio model explorer (runs locally, see docs/demo.md)
 ```
 
 ## License

@@ -127,7 +127,7 @@ with gr.Blocks(title="Waste-bag model explorer") as demo:
             cmp_models = gr.CheckboxGroup(COMPARE, value=COMPARE_DEFAULT, label="Models")
             cmp_conf = conf_slider()
         cmp_btn = gr.Button("Compare", variant="primary")
-        cmp_gallery = gr.Gallery(label="Predictions", columns=2, height="auto")
+        cmp_gallery = gr.Gallery(label="Predictions", columns=4, object_fit="contain", height="auto")
         cmp_table = gr.Dataframe(
             headers=["model", "photo label", "bags found", "time (ms)"], label="Summary", interactive=False
         )

@@ -1,21 +1,15 @@
----
-title: Waste-Bag Model Explorer
-emoji: 🗑️
-colorFrom: green
-colorTo: gray
-sdk: gradio
-sdk_version: 6.33.0
-python_version: "3.11"
-app_file: app.py
-pinned: false
-license: agpl-3.0
-short_description: Compare waste-bag segmentation and classification models
----
-
 # Waste-bag model explorer
 
-Upload a street photo and see how each trained model finds the waste bags and sorts them into
-**food**, **general** and **recyclable** waste.
+A Gradio app to upload a street photo and see how each trained model finds the waste bags and sorts them
+into **food**, **general** and **recyclable** waste. It runs on a laptop CPU, with no GPU needed.
+Setup is in [docs/demo.md](../docs/demo.md).
+
+![Model explorer: segmentation, whole-photo and per-bag classification, compare](../results/figures/app_demo.gif)
+
+```bash
+pip install -r requirements.txt -r app/requirements.txt -e .
+python app/app.py        # http://127.0.0.1:7860, weights download from the Hub on first use
+```
 
 - **Segmentation**: YOLO11n-seg, YOLO11s-seg or Mask R-CNN (course baseline settings), or one of the tuning
   runs. Shows every bag's mask with its class and confidence, the count per class and the inference time.
@@ -27,8 +21,7 @@ Each result shows the model's score on the test split (57 photos, 233 bags). The
 differences below about 0.03 as noise. The per-bag classifiers' bag accuracy is measured on annotated boxes
 and is an upper bound; the photo accuracy with YOLO11s-seg finding the bags is the realistic score.
 
-Code, method and all results: [github.com/Islamchik26/waste-bag-segmentation](https://github.com/Islamchik26/waste-bag-segmentation).
-Weights: [Islamchik26/waste-bag-models](https://huggingface.co/Islamchik26/waste-bag-models) (set the
-`WEIGHTS_REPO` variable to load them from another repo).
+The four example photos in `examples/` come from the test split (no faces or licence plates, metadata removed).
 
-Licence: AGPL-3.0, because the app runs Ultralytics YOLO11 (AGPL-3.0).
+Licence: the app and the weights are AGPL-3.0, because they use Ultralytics YOLO11 (AGPL-3.0). The rest of
+the repository is MIT.
