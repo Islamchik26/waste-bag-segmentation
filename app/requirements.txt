@@ -1,0 +1,11 @@
+# Hugging Face Space (CPU). Gradio itself comes from `sdk_version` in README.md.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchvision>=0.17
+ultralytics>=8.4,<9
+opencv-python-headless
+matplotlib
+numpy
+pillow
+huggingface_hub
+wastebags @ git+https://github.com/Islamchik26/waste-bag-segmentation.git@main
