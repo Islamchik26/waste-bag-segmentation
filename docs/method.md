@@ -27,6 +27,7 @@ Food waste is the clearest case: 313 food bags, but food is the photo label of o
   0.802 to 0.993.
 - **Annotations.** In Roboflow we removed wrong labels and redrew box-only annotations as polygons.
   The share of valid polygons went from 0.972 to 0.992.
+  (The "before" values are from the health check of the first notebook run, the "after" values from the final run.)
 - **Standardization.** Images are auto-rotated (EXIF), converted to RGB and downscaled to a long side of
   1024 px. The polygons are scaled with them.
 - **Split.** Train / val / test = 285 / 58 / 57 photos. The split is stratified by photo label and keeps

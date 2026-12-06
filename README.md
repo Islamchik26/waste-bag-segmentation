@@ -54,6 +54,8 @@ checks and trains the six models above on a fixed train / val / test split (285 
      numbers that weren't zero-padded. The name check went from 0.802 to 0.993.
    - I cleaned the annotations in Roboflow: I removed wrong labels and redrew box-only annotations as
      polygons. The share of valid polygons went from 0.972 to 0.992.
+   - Both "before" values come from the health check of the first notebook run, and both "after" values
+     from the final run ([table](results/tables/health_check.csv)).
 2. **Crop classifier.** Every annotated bag becomes one training example: its box plus a 10% margin. I
    trained the same three architectures per bag instead of per photo. That gives 1,057 training crops
    instead of 285 photos, and each label describes exactly the object in its crop.
