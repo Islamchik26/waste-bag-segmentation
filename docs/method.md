@@ -26,6 +26,9 @@ Food waste is the clearest case: 313 food bags, but food is the photo label of o
   `scripts/fix_coco_export.py` repairs both in a copy of the export. The share of valid names went from
   0.802 to 0.993.
 - **Annotations.** In Roboflow we removed wrong labels and redrew box-only annotations as polygons.
+  Comparing the number of labels with the number of bags in the photos showed tiny dot-sized polygons
+  that were almost invisible in the annotation tool; removing them and the wrong labels took the dataset
+  from 1,613 to 1,554 polygons.
   The share of valid polygons went from 0.972 to 0.992.
   (The "before" values are from the health check of the first notebook run, the "after" values from the final run.)
 - **Standardization.** Images are auto-rotated (EXIF), converted to RGB and downscaled to a long side of

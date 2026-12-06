@@ -52,8 +52,10 @@ checks and trains the six models above on a fixed train / val / test split (285 
 1. **Data fixes.**
    - I repaired the image file names of the Roboflow export: the `_HEIC` suffix of iPhone photos, and
      numbers that weren't zero-padded. The name check went from 0.802 to 0.993.
-   - I cleaned the annotations in Roboflow: I removed wrong labels and redrew box-only annotations as
-     polygons. The share of valid polygons went from 0.972 to 0.992.
+   - I cleaned the annotations in Roboflow:
+     - I removed wrong labels, including tiny dot-sized labels that nobody had noticed.
+     - I redrew box-only annotations as polygons.
+     - The polygon count went from 1,613 to 1,554, and the share of valid polygons from 0.972 to 0.992.
    - Both "before" values come from the health check of the first notebook run, and both "after" values
      from the final run ([table](results/tables/health_check.csv)).
 2. **Crop classifier.** Every annotated bag becomes one training example: its box plus a 10% margin. I
@@ -162,6 +164,13 @@ photos, not from annotation errors:
     iPhone photos and wrote `_1` instead of `_001`.
   - [scripts/fix_coco_export.py](scripts/fix_coco_export.py) writes a repaired copy of the export, which
     raised the name check from 0.802 to 0.993.
+- **Labels too small to see.**
+  - A first cleanup pass in Roboflow changed little.
+  - Then I compared the number of labels with the number of bags actually in the photos, and they didn't
+    match. The extra labels were dot-sized polygons that are almost invisible in the annotation tool.
+  - Some images were labelled with Roboflow's AI-assisted labelling, which may explain them, but we
+    didn't confirm that.
+  - Removing them, together with the wrong labels, took the dataset from 1,613 to 1,554 polygons.
 - **Stale cache.**
   - The notebook caches the prepared data (standardized photos, records, audit) and skips preparation
     when a cache exists.
