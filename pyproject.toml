@@ -25,6 +25,7 @@ filterwarnings = [  # scikit-learn warns about the deliberately tiny label sets 
 [tool.ruff]
 line-length = 110
 target-version = "py310"
+src = ["src", "app"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]

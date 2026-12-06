@@ -45,12 +45,12 @@ def overlay(
         col = CLASS_RGB[int(c)]
         out[m] = (0.55 * out[m] + 0.45 * np.array(col)).astype(np.uint8)
         cnts, _ = cv2.findContours(m.astype(np.uint8), cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-        cv2.drawContours(out, cnts, -1, col, 2)
+        cv2.drawContours(out, cnts, -1, col, 3)
         ys, xs = np.where(m)
         if len(xs):
-            cv2.putText(
-                out, t, (int(xs.min()), max(18, int(ys.min()) - 6)), cv2.FONT_HERSHEY_SIMPLEX, 0.7, col, 2
-            )
+            org = (int(xs.min()), max(18, int(ys.min()) - 6))
+            for colour, thickness in (((20, 20, 20), 5), (col, 2)):  # dark outline, then the class colour
+                cv2.putText(out, t, org, cv2.FONT_HERSHEY_SIMPLEX, 0.7, colour, thickness)
     return out
 
 
